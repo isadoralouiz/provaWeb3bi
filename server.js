@@ -3,7 +3,7 @@ import authRoutes from "./routes/auth.routes.js"
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import rota from "./routes/users.js";
+import sampleData from "./utils/db.js"
 const app = express();
 app.use(express.json());
 
@@ -27,7 +27,7 @@ app.use(cors({
   app.use(express.json());
 
 app.use(express.json()); 
-app.use('/dados', rota); 
+app.use('/dados', sampleData); 
 app.listen(PORT, () => {
     console.log("Servidor rodando em localhost:3000");
 });
